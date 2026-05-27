@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mí | Diseñadora Gráfica</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background-color: #fff;
+      color: #111;
+      line-height: 1.4;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      border-bottom: 1px solid #eee;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #111;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-bottom: 5rem;
+      align-items: flex-start;
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .about-text h1 {
+      font-size: 2.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #333;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-highlight {
+      flex: 1.2;
+      background: #f5f5f5;
+      padding: 2rem;
+      border-radius: 24px;
+    }
+
+    .about-highlight h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-highlight ul {
+      list-style: none;
+    }
+
+    .about-highlight li {
+      margin-bottom: 0.8rem;
+      padding-left: 1rem;
+      border-left: 2px solid #ccc;
+    }
+
+    .projects-section h2 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .project-card {
+      background: #fafafa;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .project-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #eaeaea;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-info {
+      padding: 1.5rem;
+    }
+
+    .project-info h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .btn-work {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+      transition: background 0.2s;
+    }
+
+    .btn-work:hover {
+      background: #2c2c2c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #777;
+      border-top: 1px solid #eee;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">DG</a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- About -->
+    <div class="about-section" id="about">
+      <div class="about-text">
+        <h1>Hola, soy <br>Marina Costa</h1>
+        <p>Diseñadora gráfica especializada en identidad visual y narrativa editorial. Ayudo a marcas y estudios a encontrar su voz a través del diseño estratégico y minimalista.</p>
+        <p>📍 Barcelona · Colaboraciones internacionales</p>
+      </div>
+      <div class="about-highlight">
+        <h3>Servicios</h3>
+        <ul>
+          <li>Identidad de marca</li>
+          <li>Diseño editorial</li>
+          <li>Dirección de arte</li>
+          <li>Packaging sostenible</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Proyectos destacados (solo 3) -->
+    <div class="projects-section">
+      <h2>Proyectos destacados</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://placehold.co/600x450/e2e2e2/333?text=Branding+ONA" alt="Proyecto 1">
+          </div>
+          <div class="project-info">
+            <h3>· ONA · Branding</h3>
+            <p>Identidad para estudio de cerámica contemporánea.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://placehold.co/600x450/e2e2e2/333?text=Revista+B" alt="Proyecto 2">
+          </div>
+          <div class="project-info">
+            <h3>· REVISTA B</h3>
+            <p>Diseño editorial y sistema de retícula.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img">
+            <img src="https://placehold.co/600x450/e2e2e2/333?text=Packaging+Komorebi" alt="Proyecto 3">
+          </div>
+          <div class="project-info">
+            <h3>· KOMOREBI</h3>
+            <p>Packaging sostenible para café de especialidad.</p>
+          </div>
+        </div>
+      </div>
+      <a href="work.html" class="btn-work">Ver todos los proyectos →</a>
+    </div>
+  </main>
+
+  <footer id="contact">
+    ✉️ hola@marinacosta.com · © 2026
+  </footer>
+
+</body>
+</html>
