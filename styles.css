@@ -1,206 +1,307 @@
- * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+/* ========== RESET ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.4;
+}
+
+/* ========== HERO (contenedor principal) ========== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* ========== NAVBAR (transparente, sin fondo) ========== */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+    background: transparent;
+}
+
+.logo img {
+    height: 2.2rem;
+    width: auto;
+    display: block;
+}
+
+.nav-toggle-label {
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: white;
+    z-index: 21;
+}
+
+.nav-checkbox {
+    display: none;
+}
+
+/* Menú móvil (se despliega desde derecha, SÍ tiene fondo difuminado) */
+.nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    max-width: 280px;
+    height: 100vh;
+    backdrop-filter: blur(16px);
+    padding: 5rem 2rem;
+    transition: right 0.3s ease;
+    z-index: 19;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.nav-list li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.nav-list li a:hover {
+    opacity: 0.7;
+}
+
+.nav-checkbox:checked ~ .nav-menu {
+    right: 0;
+}
+
+/* ========== GRID DINÁMICO para los textos (Mobile) ========== */
+.hero-grid {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    padding: 5rem 1.5rem 6rem; /* espacio para footer */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    align-content: center;
+}
+
+/* Cada elemento se coloca en la cuadrícula */
+.hero-text-small {
+    grid-column: 1 / 5;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0.9;
+    max-width: 90%;
+    text-align: left;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    grid-column: 1 / 5;
+    font-size: clamp(1.8rem, 8vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.hero-subtitle {
+    grid-column: 2 / 5; /* empieza en columna 2 para que no esté pegado a la izquierda */
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0.8;
+    text-align: right;
+    margin-top: -0.5rem;
+}
+
+.enter-btn {
+    grid-column: 1 / 3;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    padding: 0.7rem 1.8rem;
+    font-size: 0.9rem;
+    border-radius: 40px;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    width: fit-content;
+    margin-top: 1rem;
+}
+
+.enter-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+}
+
+/* ========== FOOTER flotante sobre el video (sin fondo) ========== */
+.hero-footer {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    font-size: 0.7rem;
+    font-weight: 300;
+    opacity: 0.8;
+    z-index: 10;
+    background: transparent;
+    pointer-events: none; /* para que no interfiera con clics en el hero */
+}
+
+.hero-footer span {
+    pointer-events: auto; /* para que se pueda seleccionar si quieres */
+}
+
+/* ========== MEDIA QUERY: TABLET (grid más complejo) ========== */
+@media (min-width: 600px) {
+    .hero-grid {
+        grid-template-columns: repeat(8, 1fr);
+        padding: 6rem 2rem 7rem;
     }
 
-    body {
-      font-family: 'Inter','Segoe UI', Helvetica, Arial, sans-serif;
-      background-color: #000;
-      color: #fff;
-      overflow: hidden;  /* Sin scroll */
-      height: 100vh;
+    .hero-text-small {
+        grid-column: 1 / 5;
+        font-size: 0.95rem;
     }
 
-    .container {
-     max-width: 1200px;
-     min-width: 600px;
-     margin: 0 auto;
-     display: flex
+    .hero-title {
+        grid-column: 1 / 7;
+        font-size: clamp(2.5rem, 6vw, 4rem);
     }
 
-    /* Navbar siempre visible */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 1.8rem 2.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      background: transparent;
-      font-weight: 450;
-    }
-
-    .header__open-nav-button {
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      position: absolute;
-      right: 30px;
-      z-index: auto;
-    }
-
-    .header__checkbox {
-      display: none;
-    }
-
-    .logo {
-      font-size: 1.3rem;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-      color: #ffffff;
-      width: 100px;
-    }
-
-    .header__nav {
-      display: none;
-      gap: 2rem;
-      
-    }
-
-    .header__nav-list{
-      position: absolute;
-      width: 20vw;
-      height: 25vh;
-      color: #ffffff;
-      padding: 0;
-      list-style: none;
-      font-size: 0.9rem;
-      font-weight: 800;
-      transition: opacity 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      align-items: center;
-      right:10px;
-      top: 70px;
-
-      background: none;
-      color: #ffffff;
-      padding: 1rem 1rem;
-      font-size: 1rem;
-      cursor: pointer;
-      border-radius: 50px;
-      backdrop-filter: blur(4px);
-      transition: all 0.3s ease;
-      font-family: inherit;
-      
-    }
-
-    .header__nav-list a{
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .header__checkbox:checked ~ .header__nav {
-      display: flex;
-    } 
-
-    .header__nav-list a:hover {
-      opacity: 0.7;
-      color: #e80037;
-    }
-
-    /* Hero pantalla completa */
-    .hero {
-      width: 100%;
-      height: 100vh;
-      display: flex;
-
-    }
-
-    .hero-video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #00000066;
-      z-index: 0;
-    }
-
-    .hero-content {
-        width: 100vw;
-        height: 100vh;
-        z-index: 1;
-        
-    }
-
-    .texto__frase {
-      position: absolute;
-      width: 90vw;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.05em;
-  
-    }
-
-    .texto__frase-complemento {
-      position:absolute;
-      top:55%;
-      left: 30%;
-      width: 230px;
-    }
-
-    .texto__parrafo {
-      position: absolute;
-      top: 15%;
-      left: 8%;
-      width: 300px;
+    .hero-subtitle {
+        grid-column: 5 / 9;
+        text-align: right;
+        font-size: 0.9rem;
     }
 
     .enter-btn {
-      background: none;
-      border: 1px solid rgba(255,255,255,0.5);
-      color: #ffffff;
-      padding: 0.8rem 2rem;
-      font-size: 1rem;
-      cursor: pointer;
-      border-radius: 40px;
-      backdrop-filter: blur(4px);
-      transition: all 0.3s ease;
-      font-family: inherit;
-      text-decoration: none;
-      display: inline-block;
-      width: 127px;
-      height: 50px;
-      position: absolute;
-      top: 63%;
-      left:40%;
+        grid-column: 1 / 3;
     }
 
-    .enter-btn:hover {
-      background: rgba(255,255,255,0.15);
-      border-color: #ffffff;
+    .hero-footer {
+        padding: 0 2rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ========== MEDIA QUERY: DESKTOP ========== */
+@media (min-width: 1024px) {
+    .navbar {
+        padding: 1.5rem 3rem;
     }
 
-    .footer {
-      position: absolute;
-      display: inline-flex;
-      bottom: 1rem;
-      width: 100%;
-      justify-content: space-around;
-      font-size: 0.6rem;
-      font-weight: 200;
-      opacity: 0.6;
+    /* Ocultar botón hamburguesa */
+    .nav-toggle-label {
+        display: none;
     }
 
-    /*---- query para móviles ----*/
-   
+    /* Menú desktop horizontal (sin fondo, transparente) */
+    .nav-menu {
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        backdrop-filter: none;
+        padding: 0;
+        transition: none;
+    }
+
+    .nav-list {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .nav-list li a {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .hero-grid {
+        grid-template-columns: repeat(12, 1fr);
+        padding: 8rem 3rem 8rem;
+        align-content: center;
+    }
+
+    .hero-text-small {
+        grid-column: 1 / 6;
+        font-size: 1rem;
+        max-width: 90%;
+    }
+
+    .hero-title {
+        grid-column: 1 / 10;
+        font-size: clamp(3rem, 5vw, 5rem);
+    }
+
+    .hero-subtitle {
+        grid-column: 8 / 13;
+        text-align: right;
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+
+    .enter-btn {
+        grid-column: 1 / 3;
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+    }
+
+    .hero-footer {
+        padding: 0 3rem;
+        bottom: 2rem;
+    }
+}
+
+/* Ajuste para pantallas muy grandes */
+@media (min-width: 1400px) {
+    .hero-title {
+        font-size: 5.5rem;
+    }
+    .hero-grid {
+        padding: 8rem 4rem;
+    }
+}

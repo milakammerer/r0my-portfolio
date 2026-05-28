@@ -1,59 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>r0my | Graphic Designer</title>
-    
     <link rel="stylesheet" href="styles.css">
-
 </head>
 <body>
-    <header>
 
-      
-     
-        <div class="container">
+    <!-- HERO (contiene todo: navbar, textos, footer) -->
+    <div class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="img/video.mp4" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+        <div class="hero-overlay"></div>
+
+        <!-- NAVBAR (sin fondo, flotante) -->
         <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="img/logo-blanco.png" alt="r0my logo">
+            </a>
+            <input type="checkbox" class="nav-checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Menú">☰</label>
+            <div class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="about.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
 
-          <input type="checkbox" class="header__checkbox" id="open-menu">
-      <label for="open-menu" class="header__open-nav-button" role="button">menu</label>
-
-    <a href="index.html" class="logo"> <img src="img/logo-blanco.png" class="logo" alt="logo"></a>
-    <div class="header__nav">
-    <ul class="header__nav-list">
-      <li><a href="about.html">About</a></li>
-      <li><a href="work.html">Work</a></li>
-      <li><a href="about.html#contact">Contact</a></li>
-    </ul>
-  </div>
-  </nav>
-
-         <section class="hero">
-    <video class="hero-video" autoplay muted loop playsinline>
-      <source src="img/video.mp4" type="video/mp4">
-      Tu navegador no soporta video.
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-       <p class="texto__parrafo">Diseñador gráfico enfocado en branding, motion e ilustración, apasionado por crear soluciones visuales estratégicas que resuelven problemas reales.</p>
-      <h2 class="texto__frase">MEJOR IMPERFECTO QUE PERFECTO</h2>
-      <p class="texto__frase-complemento">(Porque la perfección paraliza y la imperfección impulsa)</p>
-      <a href="about.html" class="enter-btn">Enter →</a>
-    </div>
-  </section>
-
-    </header>
-    <footer>
-
-        <div class="footer">
-            <h2>Romy</h2>
-            <h2>VUP/C</h2>
-            <h2>hola@gmail.com · © 2026</h2>
+        <!-- CONTENIDO PRINCIPAL con GRID dinámico -->
+        <div class="hero-grid">
+            <p class="hero-text-small">Diseñador gráfico enfocado en branding, motion e ilustración, apasionado por crear soluciones visuales estratégicas que resuelven problemas reales.</p>
+            <h1 class="hero-title">MEJOR IMPERFECTO<br>QUE PERFECTO</h1>
+            <p class="hero-subtitle">(Porque la perfección paraliza y la imperfección impulsa)</p>
+            <a href="about.html" class="enter-btn">Enter →</a>
         </div>
 
-    </footer>
+        <!-- FOOTER flotante sobre el video (sin fondo) -->
+        <footer class="hero-footer">
+            <span>Romy</span>
+            <span>VUP/COL</span>
+            <span>hola@gmail.com · © 2026</span>
+        </footer>
     </div>
+
 </body>
 </html>
